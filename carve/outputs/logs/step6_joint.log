@@ -1,0 +1,2 @@
+[18:48:39][ERROR][__main__] Pre-computed features not found at data/processed/features_train.jsonl.
+Run: python scripts/precompute_features.py first.

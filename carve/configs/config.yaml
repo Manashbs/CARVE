@@ -1,0 +1,120 @@
+project:
+  name: "CARVE"
+  version: "1.0.0"
+  seed: 42
+  device: "cuda"
+  mixed_precision: true
+  compile_model: false
+
+llm:
+  model_name: "mistralai/Mistral-7B-Instruct-v0.3"
+  load_in_8bit: false
+  load_in_4bit: false
+  max_new_tokens: 512
+  temperature: 0.0
+  temperature_sample: 0.8
+  do_sample_cons: true
+  n_cons_samples: 5
+
+m1:
+  entropy_batch_size: 8
+  vocab_size: 32000
+  sbert_model: "sentence-transformers/all-MiniLM-L6-v2"
+  scons_threshold: 0.2
+  faiss_index_path: "data/indices/wikipedia_dpr.faiss"
+  faiss_nprobe: 32
+  w_init: [0.4, 0.3, 0.3]
+  theta_low: 0.3
+  theta_high: 0.7
+  lambda_cal: 0.1
+
+m2:
+  k_min: 3
+  k_max: 10
+  dpr_query_encoder: "facebook/dpr-question_encoder-single-nq-base"
+  dpr_ctx_encoder: "facebook/dpr-ctx_encoder-single-nq-base"
+  faiss_index_path: "data/indices/wikipedia_dpr.faiss"
+  passages_path: "data/processed/wikipedia_passages.jsonl"
+  bm25_index_path: "data/indices/bm25_index"
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  fusion_method: "rrf"
+  rrf_k: 60
+  multihop_enabled: true
+  multihop_m: 2
+  multihop_max_entities: 5
+  spacy_model: "en_core_web_sm"
+
+m3:
+  mlp_hidden_dim: 64
+  mlp_layers: 2
+  mlp_dropout: 0.1
+  gs_threshold: 0.5
+  sbert_model: "sentence-transformers/all-MiniLM-L6-v2"
+  dpr_query_encoder: "facebook/dpr-question_encoder-single-nq-base"
+  spacy_model: "en_core_web_sm"
+
+m4:
+  max_context_docs: 5
+  max_context_tokens: 2048
+  cite_sources: true
+
+m5:
+  model_name: "microsoft/deberta-v3-base"
+  max_length: 512
+  hidden_dropout_prob: 0.1
+  classifier_dropout: 0.1
+  p_hall_threshold: 0.5
+  batch_size: 16
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  num_epochs_pretrain: 4
+  gradient_clip: 1.0
+
+m6:
+  r_max: 3
+  theta_hall: 0.5
+  expansion_prompt: "Rephrase the following query to retrieve more specific factual context: "
+
+training:
+  batch_size: 32
+  learning_rate_m1: 1.0e-4
+  learning_rate_m3: 1.0e-4
+  num_epochs_joint: 3
+  lambda1: 0.5
+  lambda2: 1.0
+  gradient_clip: 1.0
+  warmup_steps: 200
+  save_every_n_steps: 500
+  eval_every_n_steps: 250
+  learning_rate_full: 1.0e-5
+  num_epochs_full: 1
+  pcgrad_conflict_threshold: 0.3
+  checkpoint_dir: "outputs/checkpoints"
+  best_model_metric: "hallucination_rate"
+  best_model_mode: "min"
+
+data:
+  truthfulqa_path: "data/raw/truthfulqa"
+  fever_path: "data/raw/fever"
+  nq_path: "data/raw/nq"
+  processed_train: "data/processed/train.jsonl"
+  processed_val: "data/processed/val.jsonl"
+  processed_test: "data/processed/test.jsonl"
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+evaluation:
+  batch_size: 16
+  datasets: ["truthfulqa", "nq"]
+  metrics: ["hallucination_rate", "factscore", "alignscore", "ece", "latency"]
+  results_dir: "outputs/results"
+
+logging:
+  log_dir: "outputs/logs"
+  log_level: "INFO"
+  wandb_enabled: false
+  wandb_project: "carve"
+  log_every_n_steps: 50

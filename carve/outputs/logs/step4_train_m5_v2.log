@@ -1,0 +1,66 @@
+[21:01:00][INFO][__main__] Loading NLI-pretrained model: microsoft/deberta-v3-base
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 11163.76it/s]
+[1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[21:01:03][INFO][__main__] Model labels: {0: 'LABEL_0', 1: 'LABEL_1'}
+[21:01:03][INFO][__main__] Building training dataset from multiple sources...
+[21:01:03][INFO][data.dataset_builder] Loaded 4099 examples ← data/processed/train.jsonl
+[21:01:03][INFO][__main__] Our dataset: 4099 examples
+[21:01:03][INFO][__main__] Loading MNLI as auxiliary training data...
+Generating train split:   0%|          | 0/392702 [00:00<?, ? examples/s]Generating train split:   4%|▍         | 15000/392702 [00:00<00:02, 133538.57 examples/s]Generating train split:  11%|█▏        | 45000/392702 [00:00<00:01, 224345.34 examples/s]Generating train split:  21%|██        | 82000/392702 [00:00<00:01, 234548.35 examples/s]Generating train split:  30%|██▉       | 116000/392702 [00:00<00:01, 265225.96 examples/s]Generating train split:  40%|████      | 159000/392702 [00:00<00:00, 267010.28 examples/s]Generating train split:  51%|█████▏    | 202000/392702 [00:00<00:00, 264115.23 examples/s]Generating train split:  60%|██████    | 236000/392702 [00:00<00:00, 281109.11 examples/s]Generating train split:  71%|███████   | 279000/392702 [00:01<00:00, 269773.15 examples/s]Generating train split:  79%|███████▊  | 309000/392702 [00:01<00:00, 260391.15 examples/s]Generating train split:  87%|████████▋ | 342000/392702 [00:01<00:00, 275884.32 examples/s]Generating train split:  94%|█████████▍| 371000/392702 [00:01<00:00, 276249.63 examples/s]Generating train split: 100%|██████████| 392702/392702 [00:01<00:00, 263992.89 examples/s]
+Generating validation_matched split:   0%|          | 0/9815 [00:00<?, ? examples/s]Generating validation_matched split: 100%|██████████| 9815/9815 [00:00<00:00, 249091.44 examples/s]
+Generating validation_mismatched split:   0%|          | 0/9832 [00:00<?, ? examples/s]Generating validation_mismatched split: 100%|██████████| 9832/9832 [00:00<00:00, 259643.49 examples/s]
+[21:01:49][INFO][__main__] MNLI: 0 examples loaded
+[21:01:49][INFO][__main__] Loading SNLI as auxiliary training data...
+Generating test split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 10000/10000 [00:00<00:00, 659212.27 examples/s]
+Generating validation split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 10000/10000 [00:00<00:00, 961533.21 examples/s]
+Generating train split:   0%|          | 0/550152 [00:00<?, ? examples/s]Generating train split:  19%|█▉        | 107000/550152 [00:00<00:00, 1057954.22 examples/s]Generating train split:  45%|████▌     | 249000/550152 [00:00<00:00, 1261858.26 examples/s]Generating train split:  69%|██████▊   | 378000/550152 [00:00<00:00, 1272298.11 examples/s]Generating train split: 100%|██████████| 550152/550152 [00:00<00:00, 1265522.22 examples/s]Generating train split: 100%|██████████| 550152/550152 [00:00<00:00, 1251123.56 examples/s]
+[21:02:03][INFO][__main__] SNLI: 8000 examples loaded
+[21:02:03][INFO][__main__] Loading FEVER-NLI...
+Repo card metadata block was not found. Setting CardData to empty.
+Generating train split:   0%|          | 0/208346 [00:00<?, ? examples/s]Generating train split:  24%|██▍       | 50000/208346 [00:00<00:00, 404071.64 examples/s]Generating train split:  72%|███████▏  | 150000/208346 [00:00<00:00, 675028.41 examples/s]Generating train split: 100%|██████████| 208346/208346 [00:00<00:00, 680431.39 examples/s]
+Generating test split:   0%|          | 0/19998 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 19998/19998 [00:00<00:00, 478909.76 examples/s]
+Generating dev split:   0%|          | 0/19998 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 19998/19998 [00:00<00:00, 489710.95 examples/s]
+[21:02:26][INFO][__main__] FEVER-NLI: 0 examples
+[21:02:26][INFO][__main__] Total combined examples: 12099
+[21:02:26][INFO][__main__] Balanced training set: 12092 examples (6046 per class, capped at 30000)
+[21:02:26][INFO][data.dataset_builder] Loaded 512 examples ← data/processed/val.jsonl
+[21:02:26][INFO][__main__] Train batches: 756 | Val batches: 16
+[21:02:26][INFO][__main__] Training: 5 epochs | 3780 steps | warmup=378 | lr=2e-05 | batch=16
+[21:02:45][WARNING][__main__] Skipped 755 NaN batches this epoch
+[21:02:47][INFO][__main__] 
+[Epoch 1/5] tr_loss=0.6967 | val_loss=0.0000 | val_auc=0.5000 | val_f1=0.0000 | val_acc=0.5137 | ★ BEST | 19s
+[21:03:05][WARNING][__main__] Skipped 756 NaN batches this epoch
+[21:03:06][INFO][__main__] 
+[Epoch 2/5] tr_loss=0.0000 | val_loss=0.0000 | val_auc=0.5000 | val_f1=0.0000 | val_acc=0.5137 |  | 19s
+[21:03:23][WARNING][__main__] Skipped 756 NaN batches this epoch
+[21:03:24][INFO][__main__] 
+[Epoch 3/5] tr_loss=0.0000 | val_loss=0.0000 | val_auc=0.5000 | val_f1=0.0000 | val_acc=0.5137 |  | 18s
+[21:03:41][WARNING][__main__] Skipped 756 NaN batches this epoch
+[21:03:42][INFO][__main__] 
+[Epoch 4/5] tr_loss=0.0000 | val_loss=0.0000 | val_auc=0.5000 | val_f1=0.0000 | val_acc=0.5137 |  | 18s
+[21:04:00][WARNING][__main__] Skipped 756 NaN batches this epoch
+[21:04:01][INFO][__main__] 
+[Epoch 5/5] tr_loss=0.0000 | val_loss=0.0000 | val_auc=0.5000 | val_f1=0.0000 | val_acc=0.5137 |  | 18s
+[21:04:01][INFO][__main__] Training complete. Best AUC=0.5000
+[21:04:01][INFO][__main__] Target for publication: AUC > 0.80, F1 > 0.72

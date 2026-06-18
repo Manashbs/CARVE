@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+
+carve/outputs/checkpoints/
+carve/data/indices/
+carve/data/processed/
+
+*.pt
+*.faiss
+*.log

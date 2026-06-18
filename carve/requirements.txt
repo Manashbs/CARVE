@@ -1,0 +1,36 @@
+# CARVE — Python dependencies
+# Install: pip install -r requirements.txt
+
+# Core deep learning
+torch>=2.1.0
+transformers>=4.40.0
+datasets>=2.18.0
+accelerate>=0.28.0
+peft>=0.10.0
+
+# Retrieval
+faiss-gpu-cu12>=1.14.0       # use faiss-cpu if no GPU
+rank_bm25>=0.2.2
+
+# Embeddings
+sentence-transformers>=2.6.0
+
+# NLP utilities
+spacy>=3.7.0
+# After install: python -m spacy download en_core_web_sm
+
+# Evaluation
+scikit-learn>=1.4.0
+rouge-score>=0.1.2
+nltk>=3.8.1
+
+# Data
+numpy>=1.26.0
+pandas>=2.2.0
+tqdm>=4.66.0
+
+# Config
+pyyaml>=6.0.1
+
+# Optional: Weights & Biases logging
+# wandb>=0.16.0

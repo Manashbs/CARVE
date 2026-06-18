@@ -1,0 +1,13 @@
+[18:46:23][INFO][data.dataset_builder] Loading TruthfulQA...
+[18:46:29][INFO][data.dataset_builder] TruthfulQA: 5819 examples loaded.
+[18:46:29][INFO][data.dataset_builder] Loading FEVER...
+[18:46:29][WARNING][data.dataset_builder] Failed to load FEVER: Dataset scripts are no longer supported, but found fever.py. Using mock data instead.
+[18:46:29][INFO][data.dataset_builder] Loading NaturalQuestions...
+[18:47:32][WARNING][data.dataset_builder] NQ load failed: 'list' object has no attribute 'get'
+[18:47:32][INFO][data.dataset_builder] Synthetic: 464 examples generated.
+[18:47:32][INFO][data.dataset_builder] Total raw examples: 6283
+[18:47:32][INFO][data.dataset_builder] Balanced dataset: 2562 grounded + 2562 hallucinated = 5124 total
+[18:47:32][INFO][data.dataset_builder] Saved 4099 examples → data/processed/train.jsonl
+[18:47:32][INFO][data.dataset_builder] Saved 512 examples → data/processed/val.jsonl
+[18:47:32][INFO][data.dataset_builder] Saved 513 examples → data/processed/test.jsonl
+[18:47:32][INFO][data.dataset_builder] Dataset built: train=4099 val=512 test=513

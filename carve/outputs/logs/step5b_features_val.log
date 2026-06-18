@@ -1,0 +1,100 @@
+[18:48:08][INFO][data.dataset_builder] Loaded 512 examples ← data/processed/val.jsonl
+[18:48:08][INFO][__main__] Pre-computing features for 512 val examples...
+[18:48:12][INFO][__main__] Loading LLM...
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/291 [00:00<00:06, 46.05it/s]Loading weights:   5%|▍         | 14/291 [00:00<00:03, 70.69it/s]Loading weights:  11%|█         | 31/291 [00:00<00:02, 104.06it/s]Loading weights:  14%|█▍        | 42/291 [00:00<00:02, 104.30it/s]Loading weights:  20%|█▉        | 58/291 [00:00<00:02, 109.67it/s]Loading weights:  24%|██▎       | 69/291 [00:00<00:02, 97.45it/s] Loading weights:  29%|██▉       | 85/291 [00:00<00:01, 106.50it/s]Loading weights:  33%|███▎      | 96/291 [00:00<00:02, 97.27it/s] Loading weights:  37%|███▋      | 107/291 [00:01<00:01, 99.32it/s]Loading weights:  42%|████▏     | 121/291 [00:01<00:01, 102.58it/s]Loading weights:  45%|████▌     | 132/291 [00:01<00:01, 97.40it/s] Loading weights:  51%|█████     | 148/291 [00:01<00:01, 102.72it/s]Loading weights:  55%|█████▍    | 159/291 [00:01<00:01, 96.24it/s] Loading weights:  59%|█████▉    | 173/291 [00:01<00:01, 107.07it/s]Loading weights:  63%|██████▎   | 184/291 [00:01<00:01, 103.87it/s]Loading weights:  67%|██████▋   | 195/291 [00:01<00:00, 99.59it/s] Loading weights:  73%|███████▎  | 211/291 [00:02<00:00, 106.80it/s]Loading weights:  76%|███████▋  | 222/291 [00:02<00:00, 104.58it/s]Loading weights:  82%|████████▏ | 238/291 [00:02<00:00, 107.34it/s]Loading weights:  86%|████████▌ | 249/291 [00:02<00:00, 103.23it/s]Loading weights:  91%|█████████ | 265/291 [00:02<00:00, 109.43it/s]Loading weights:  95%|█████████▍| 276/291 [00:02<00:00, 104.26it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 115.77it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 103.57it/s]
+[18:48:19][INFO][__main__] Loading SBERT...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6057.73it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[18:48:25][INFO][__main__] Loading DPR...
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 36165.71it/s]
+[1mDPRQuestionEncoder LOAD REPORT[0m from: facebook/dpr-question_encoder-single-nq-base
+Key                                             | Status     |  | 
+------------------------------------------------+------------+--+-
+question_encoder.bert_model.pooler.dense.bias   | UNEXPECTED |  | 
+question_encoder.bert_model.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[18:48:29][INFO][__main__] Loading FAISS index...
+[18:48:30][INFO][__main__] Loading SpaCy...
+Could not extract SentencePiece model from /home/msrivastav/.cache/huggingface/hub/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/spm.model using sentencepiece library due to 
+SentencePieceExtractor requires the SentencePiece library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/google/sentencepiece#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+. Falling back to TikToken extractor.
+Traceback (most recent call last):
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/tokenization_utils_tokenizers.py", line 217, in convert_to_native_format
+    extractor = SentencePieceExtractor(vocab_file)
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/convert_slow_tokenizer.py", line 152, in __init__
+    requires_backends(self, "sentencepiece")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/utils/import_utils.py", line 2021, in requires_backends
+    raise ImportError("".join(failed))
+ImportError: 
+SentencePieceExtractor requires the SentencePiece library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/google/sentencepiece#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/tiktoken/load.py", line 167, in load_tiktoken_bpe
+    token, rank = line.split()
+    ^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 1)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/msrivastav/CARVE_codebase/carve/scripts/precompute_features.py", line 180, in <module>
+    main()
+    ~~~~^^
+  File "/home/msrivastav/CARVE_codebase/carve/scripts/precompute_features.py", line 177, in main
+    precompute(cfg, device, args.m5_ckpt, args.split)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/msrivastav/CARVE_codebase/carve/scripts/precompute_features.py", line 67, in precompute
+    detector = build_detector(cfg, device)
+  File "/home/msrivastav/CARVE_codebase/carve/models/m5_detector/hallucination_detector.py", line 71, in build_detector
+    return HallucinationDetector(cfg.m5.model_name, cfg.m5.max_length,
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 cfg.m5.classifier_dropout, cfg.m5.p_hall_threshold, device).to(device)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/msrivastav/CARVE_codebase/carve/models/m5_detector/hallucination_detector.py", line 28, in __init__
+    self.tokenizer  = AutoTokenizer.from_pretrained(model_name)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/models/auto/tokenization_auto.py", line 816, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/tokenization_utils_base.py", line 1729, in from_pretrained
+    return cls._from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~^
+        resolved_vocab_files,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/tokenization_utils_base.py", line 1915, in _from_pretrained
+    init_kwargs = cls.convert_to_native_format(**init_kwargs)
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/tokenization_utils_tokenizers.py", line 283, in convert_to_native_format
+    local_kwargs["tokenizer_object"] = converter.converted()
+                                       ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/convert_slow_tokenizer.py", line 1957, in converted
+    tokenizer = self.tokenizer()
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/convert_slow_tokenizer.py", line 1950, in tokenizer
+    vocab_scores, merges = self.extract_vocab_merges_from_model(self.vocab_file)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/transformers/convert_slow_tokenizer.py", line 1926, in extract_vocab_merges_from_model
+    bpe_ranks = load_tiktoken_bpe(tiktoken_url)
+  File "/home/msrivastav/miniconda3/lib/python3.13/site-packages/tiktoken/load.py", line 170, in load_tiktoken_bpe
+    raise ValueError(f"Error parsing line {line!r} in {tiktoken_bpe_file}") from e
+ValueError: Error parsing line b'\x0e' in /home/msrivastav/.cache/huggingface/hub/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/spm.model
